@@ -38,11 +38,19 @@ const challenges = [
 ];
 const $ = id => document.getElementById(id);
 let state = {
- current:0, placed:[], done:[], xp:0, streak:0, page:"dashboard",
- lastBonus:0, lastAward:0
+ current:0, placed:[], done:[], quizDone:[], xp:0, streak:0, page:"dashboard",
+ lastBonus:0, lastAward:0, lastCompleted:-1
 };
 let dragSourceIndex = null;
 const pageName = document.body.dataset.page || "dashboard";
+const quizQuestions = [
+ {id:"cyber-password",topic:"cyber",question:"Cum arată o parolă sigură?",options:["Este lungă, greu de ghicit și nu o folosesc la toate conturile.","Este numele meu și anul nașterii.","Este 123456."],correct:0,explain:"O parolă lungă și diferită pentru fiecare cont este mai greu de ghicit."},
+ {id:"cyber-link",topic:"cyber",question:"Primești un mesaj necunoscut cu un link ciudat. Ce faci?",options:["Apăs imediat pe link.","Nu deschid linkul și cer ajutor unei persoane de încredere.","Trimit parola ca să verific mesajul."],correct:1,explain:"Nu deschide linkuri suspecte. Verifică mesajul cu un adult sau cu o persoană de încredere."},
+ {id:"cyber-private",topic:"cyber",question:"Ce informații trebuie păstrate private?",options:["Parola, adresa și numărul meu de telefon.","Culoarea mea preferată.","Numele unui desen animat care îmi place."],correct:0,explain:"Parola și datele personale nu trebuie publicate sau trimise necunoscuților."},
+ {id:"ai-meaning",topic:"ai",question:"Ce este inteligența artificială (AI)?",options:["Un om care locuiește în calculator.","O tehnologie care poate analiza informații și ajuta la anumite sarcini.","Un tip de baterie."],correct:1,explain:"AI este o tehnologie care poate găsi tipare în informații și poate ajuta la sarcini, cum ar fi răspunsuri sau traduceri."},
+ {id:"ai-mistakes",topic:"ai",question:"Poate AI să ofere un răspuns greșit?",options:["Nu, AI are întotdeauna dreptate.","Da. Este bine să verific informațiile importante.","Nu, pentru că AI știe tot."],correct:1,explain:"AI poate face greșeli. Verifică informațiile importante în surse de încredere."},
+ {id:"ai-privacy",topic:"ai",question:"Ce faci când o aplicație AI îți cere date personale?",options:["Introduc parola și adresa mea.","Trimit toate datele fără să citesc.","Nu ofer date personale și cer sfatul unui adult dacă nu sunt sigur."],correct:2,explain:"Nu introduce parole, adrese sau alte date private într-un instrument AI."}
+];
 
 function normalizeState(data){
  const done = Array.isArray(data.done) ? [...new Set(data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<15))].sort((a,b)=>a-b) : [];
@@ -50,8 +58,9 @@ function normalizeState(data){
  const savedCurrent = Number.isInteger(data.current) ? Math.max(0, Math.min(14, data.current)) : 0;
  const current = firstIncomplete === -1 ? 14 : Math.min(savedCurrent, firstIncomplete);
  const placed = Array.isArray(data.placed) ? data.placed.filter(id=>blocks.some(b=>b.id===id)).slice(0,60) : [];
+ const quizDone = Array.isArray(data.quizDone) ? [...new Set(data.quizDone.filter(id=>quizQuestions.some(q=>q.id===id)))] : [];
  return {
-  current, placed, done,
+  current, placed, done, quizDone,
   xp:Number.isFinite(data.xp)?Math.max(0,data.xp):done.length*10,
   streak:Number.isFinite(data.streak)?Math.max(0,data.streak):done.length,
   page:["dashboard","editor","guide"].includes(data.page)?data.page:"dashboard",
@@ -109,7 +118,8 @@ function setActiveNav(){
   const href=a.getAttribute("href");
   const active=(pageName==="dashboard"&&href==="index.html")||
    (pageName==="editor"&&href==="editor.html")||
-   (pageName==="guide"&&href==="guide.html");
+   (pageName==="guide"&&href==="guide.html")||
+   (pageName==="cyber-ai"&&href==="cybersecurity-ai.html");
   a.classList.toggle("active",active);
   if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  });
@@ -323,8 +333,45 @@ function initEditor(){
  if(state.done.includes(state.current))renderCompletion();
 }
 function initGuide(){updateHeader();renderGuide();}
+function renderQuiz(){
+ const hostCyber=$("cyberQuiz"),hostAi=$("aiQuiz");
+ const renderTopic=(host,topic)=>{
+  if(!host)return;
+  const questions=quizQuestions.filter(q=>q.topic===topic);
+  host.innerHTML=questions.map((q,index)=>{
+   const done=state.quizDone.includes(q.id);
+   return '<article class="quiz-card" id="quiz-'+q.id+'">'+
+    '<div class="quiz-question-meta"><span>ÎNTREBAREA '+(index+1)+'</span><span class="quiz-status '+(done?'complete':'')+'">'+(done?'REZOLVATĂ':'5 XP')+'</span></div>'+
+    '<h3>'+q.question+'</h3><div class="quiz-options">'+q.options.map((option,i)=>
+     '<button type="button" class="quiz-option" data-q="'+q.id+'" data-answer="'+i+'" '+(done?'disabled':'')+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+option+'</span></button>'
+    ).join('')+'</div><p class="quiz-feedback '+(done?'correct':'')+'" id="feedback-'+q.id+'">'+(done?'Corect! Ai câștigat 5 XP. '+q.explain:'Alege un răspuns pentru a verifica.')+'</p></article>';
+  }).join('');
+  host.querySelectorAll('[data-q]').forEach(button=>button.addEventListener('click',()=>answerQuiz(button.dataset.q,Number(button.dataset.answer))));
+ };
+ renderTopic(hostCyber,'cyber');renderTopic(hostAi,'ai');
+ const cyberDone=quizQuestions.filter(q=>q.topic==='cyber'&&state.quizDone.includes(q.id)).length;
+ const aiDone=quizQuestions.filter(q=>q.topic==='ai'&&state.quizDone.includes(q.id)).length;
+ if($("cyberQuizCount"))$("cyberQuizCount").textContent=cyberDone+" / 3";
+ if($("aiQuizCount"))$("aiQuizCount").textContent=aiDone+" / 3";
+ if($("quizTotal"))$("quizTotal").textContent=state.quizDone.length+" / 6 întrebări corecte";
+ if($("quizProgress"))$("quizProgress").style.width=(state.quizDone.length/6*100)+"%";
+}
+function answerQuiz(id,answer){
+ const question=quizQuestions.find(q=>q.id===id);if(!question||state.quizDone.includes(id))return;
+ const card=$("quiz-"+id),feedback=$("feedback-"+id);
+ if(answer!==question.correct){
+  if(feedback){feedback.textContent="Nu chiar. Mai încearcă! Citește din nou explicația de mai sus.";feedback.className="quiz-feedback incorrect";}
+  return;
+ }
+ const previousBadge=badgeForXp(state.xp).name;
+ state.quizDone.push(id);state.xp+=5;saveState();updateHeader();renderQuiz();
+ const nextBadge=badgeForXp(state.xp).name;
+ toast("Răspuns corect! +5 XP"+(nextBadge!==previousBadge?" Ai deblocat insigna "+nextBadge+"!":""));
+}
+function initCyberAi(){updateHeader();renderQuiz();}
 loadState();setActiveNav();
 if(pageName==="dashboard")initDashboard();
 if(pageName==="editor")initEditor();
 if(pageName==="guide")initGuide();
+if(pageName==="cyber-ai")initCyberAi();
 })();
