@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172943">
+<title>Editor | CodeLab</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="editor">
+<header class="topbar">
+ <div class="brand-wrap">
+  <a class="brand" href="index.html" aria-label="CodeLab – pagina principală Informatică">
+   <span class="brand-icon">&lt;/&gt;</span>
+   <span class="brand-copy"><span class="brand-name">CodeLab</span><span class="brand-section">INFORMATICĂ</span></span>
+  </a>
+  <span class="rank-badge" data-badge title="Insigna ta curentă"><span class="rank-dot"></span><span>Începător</span></span>
+ </div>
+ <nav class="nav" aria-label="Navigare principală">
+  <a href="index.html">Parcurs</a>
+  <a href="editor.html">Editor</a>
+  <a href="guide.html">Ghidul blocurilor</a>
+ </nav>
+ <div class="header-metrics">
+  <span class="metric-pill streak-pill">Serie: <b data-streak>0</b></span>
+  <span class="metric-pill xp"><b data-xp>0</b> XP</span>
+ </div>
+</header>
+
+<main class="page">
+ <div class="page-head"><div><div class="eyebrow">INFORMATICĂ / CODELAB / ATELIER</div><h1>Editor de programare</h1><p>Construiește soluția folosind blocurile din bibliotecă.</p></div><a class="btn btn-secondary" href="index.html">← Înapoi la parcurs</a></div>
+ <section class="task-card" aria-labelledby="taskTitle">
+  <div class="task-meta"><span class="tag" id="taskTag">NIVEL 1 · PROVOCAREA 1</span><span id="taskState" class="muted" style="font-size:12px;font-weight:750">În lucru</span></div>
+  <div class="eyebrow">CERINȚA EXERCIȚIULUI</div>
+  <h1 id="taskTitle">Primul salut</h1>
+  <p class="task-instruction" id="taskInstruction">Când programul pornește, personajul trebuie să afișeze mesajul „Salut!”.</p>
+  <div class="task-expectation"><strong>Ce trebuie să obții:</strong> <span id="taskGoal">Programul pornește și afișează mesajul cerut.</span></div>
+  <details class="task-hint"><summary>Vezi un indiciu</summary><p id="taskHint">Adaugă blocul de pornire și apoi blocul de mesaj.</p></details>
+ </section>
+ <section class="course-progress">
+  <div class="progress-top"><span id="progressLabel">PROGRESUL CURSULUI</span><span id="progressCount">0 din 15 provocări finalizate</span></div>
+  <div class="big-progress"><span id="courseProgress"></span></div>
+ </section>
+ <section class="editor-shell">
+  <div class="editor-toolbar"><strong>Editor vizual</strong><span>Trage blocurile pentru a le reordona · săgețile fac ajustări fine</span></div>
+  <div class="editor-layout">
+   <aside class="toolbox">
+    <div class="toolbox-heading"><h3>Biblioteca de blocuri</h3><span>SCROLL</span></div>
+    <div class="toolbox-scroll" id="blockPalette"></div>
+   </aside>
+   <section class="workspace">
+    <div class="workspace-top"><span>PROGRAMUL MEU</span><span id="blockCount">0 blocuri</span></div>
+    <div class="workspace-inner" id="workspace" aria-label="Zona programului"><div class="empty-state"><div><b>Zona de programare este goală</b>Adaugă primul bloc din biblioteca din stânga.</div></div></div>
+    <div class="drop-message">Blocurile se conectează vizual. Trage-le pentru a schimba ordinea.</div>
+   </section>
+  </div>
+  <div class="editor-footer">
+   <button class="btn btn-primary" id="runBtn">▶ Rulează programul</button>
+   <button class="btn btn-secondary" id="checkBtn">Verifică soluția</button>
+   <button class="btn btn-outline" id="clearBtn">Șterge blocurile</button>
+   <span class="feedback" id="feedback" role="status" aria-live="polite"></span>
+  </div>
+ </section>
+ <section class="console">
+  <div class="console-head"><div class="console-title"><span class="console-lights"><i></i><i></i><i></i></span><span>CONSOLA PROGRAMULUI</span></div><span class="console-state" id="consoleState">Așteaptă rularea</span></div>
+  <div class="console-body" id="consoleBody"><div class="console-placeholder"><span class="console-prompt">›_</span><span>Apasă „Rulează programul” pentru a vedea ce face codul tău.</span></div></div>
+ </section>
+ <section class="completion" id="completionPanel">
+  <div><h3 id="completionTitle">Provocare rezolvată!</h3><p id="completionText">Următoarea provocare este acum deblocată.</p><span class="bonus-note" id="bonusNote" hidden></span></div>
+  <button class="btn btn-primary" id="nextChallengeBtn">Următoarea provocare →</button>
+ </section>
+</main>
+<footer class="site-footer">CodeLab · Informatică · Învață programarea pas cu pas.</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
