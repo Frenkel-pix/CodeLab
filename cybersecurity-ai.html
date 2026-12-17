@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172943">
+<meta name="description" content="Învață noțiuni simple despre siguranța online și inteligența artificială prin explicații și un joc cu întrebări.">
 <title>Cybersecurity &amp; AI | CodeLab</title>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -27,45 +28,61 @@
   <span class="metric-pill xp"><b data-xp>0</b> XP</span>
  </div>
 </header>
-<main class="page">
- <section class="hero cyber-intro">
-  <div><div class="eyebrow">INFORMATICĂ · NOȚIUNI DIGITALE</div><h1>Cybersecurity &amp; AI</h1><p>Învață cum să ai grijă de informațiile tale pe internet și ce este inteligența artificială. Explicații simple, exemple și întrebări scurte.</p></div>
-  <div class="hero-mark">SAFE / AI</div>
+<main class="page cyber-page">
+ <section class="hero cyber-hero">
+  <div>
+   <div class="eyebrow">INFORMATICĂ · NOȚIUNI DIGITALE</div>
+   <h1>Cybersecurity &amp; AI</h1>
+   <p>Învață să te protejezi pe internet și să folosești inteligența artificială cu atenție. Citește explicațiile, apoi testează ce ai învățat într-un joc cu întrebări.</p>
+  </div>
+  <div class="hero-mark" aria-hidden="true">SAFE / AI</div>
  </section>
- <section class="topic-grid">
-  <article class="topic-card">
-   <span class="topic-label">PARTEA 1 · SIGURANȚĂ ONLINE</span>
-   <h2>Ce este cybersecurity?</h2>
-   <p><strong>Cybersecurity</strong> înseamnă să ne protejăm conturile, dispozitivele și informațiile atunci când folosim internetul.</p>
-   <h3>3 reguli ușor de ținut minte</h3>
-   <ul class="simple-list">
-    <li><strong>Parole:</strong> folosește parole greu de ghicit și nu le împărtăși cu alte persoane.</li>
-    <li><strong>Linkuri:</strong> nu deschide linkuri sau fișiere trimise de persoane necunoscute.</li>
-    <li><strong>Date personale:</strong> nu publica parola, adresa sau numărul de telefon.</li>
+
+ <section class="cyber-learning-grid" aria-label="Lecții introductive">
+  <article class="cyber-theory-card">
+   <div class="theory-topline"><span class="theory-icon cyber-icon">01</span><span class="topic-label">SIGURANȚĂ ONLINE</span></div>
+   <h2>Ce înseamnă cybersecurity?</h2>
+   <p>Cybersecurity înseamnă să ne protejăm conturile, dispozitivele și informațiile atunci când folosim internetul.</p>
+   <h3>Trei reguli simple</h3>
+   <ul class="clean-rules">
+    <li><span class="rule-number">1</span><span><strong>Protejează-ți parolele.</strong> Alege parole greu de ghicit și nu folosi aceeași parolă peste tot.</span></li>
+    <li><span class="rule-number">2</span><span><strong>Verifică linkurile.</strong> Nu deschide linkuri sau fișiere trimise de persoane necunoscute.</span></li>
+    <li><span class="rule-number">3</span><span><strong>Păstrează datele private.</strong> Nu publica parole, adresa de acasă sau numărul de telefon.</span></li>
    </ul>
   </article>
-  <article class="topic-card">
-   <span class="topic-label">PARTEA 2 · INTELIGENȚĂ ARTIFICIALĂ</span>
+
+  <article class="cyber-theory-card">
+   <div class="theory-topline"><span class="theory-icon ai-icon">02</span><span class="topic-label ai-label">INTELIGENȚĂ ARTIFICIALĂ</span></div>
    <h2>Ce este AI?</h2>
-   <p><strong>AI</strong> vine de la „Artificial Intelligence”, adică inteligență artificială. Este o tehnologie care poate analiza informații și ajuta la anumite sarcini.</p>
-   <h3>Ce este important să știi?</h3>
-   <ul class="simple-list">
-    <li><strong>Poate ajuta:</strong> poate răspunde la întrebări, traduce texte sau oferi idei.</li>
-    <li><strong>Poate greși:</strong> nu toate răspunsurile sunt corecte. Verifică informațiile importante.</li>
-    <li><strong>Respectă intimitatea:</strong> nu introduce parole sau date personale în aplicații AI.</li>
+   <p>AI este prescurtarea de la „Artificial Intelligence”, adică inteligență artificială. Este o tehnologie care poate analiza informații și poate ajuta la anumite sarcini.</p>
+   <h3>Ce poate și ce nu poate face?</h3>
+   <ul class="clean-rules">
+    <li><span class="rule-number ai-number">1</span><span><strong>Te poate ajuta.</strong> Poate explica o idee, traduce un text sau propune idei.</span></li>
+    <li><span class="rule-number ai-number">2</span><span><strong>Poate greși.</strong> Nu toate răspunsurile sunt corecte. Verifică informațiile importante.</span></li>
+    <li><span class="rule-number ai-number">3</span><span><strong>Respectă-ți intimitatea.</strong> Nu introduce parole sau date personale în aplicații AI.</span></li>
    </ul>
   </article>
  </section>
- <section class="quiz-heading">
-  <div><div class="eyebrow">VERIFICĂ CE AI ÎNVĂȚAT</div><h2>Întrebări rapide</h2><p>Alege răspunsul corect. Fiecare răspuns corect îți aduce 5 XP.</p></div>
-  <span class="quiz-total" id="quizTotal">0 / 6 întrebări corecte</span>
+
+ <section class="quiz-section" aria-labelledby="quizSectionTitle">
+  <div class="quiz-section-heading">
+   <div>
+    <div class="eyebrow">EXERSEAZĂ CE AI ÎNVĂȚAT</div>
+    <h2 id="quizSectionTitle">Misiunea digitală</h2>
+    <p>Răspunde la întrebări, primește explicații și adună XP.</p>
+   </div>
+   <div class="quiz-record"><strong id="quizMastery">0 / 8</strong><span>întrebări stăpânite</span></div>
+  </div>
+  <div id="quizGame" aria-live="polite">
+   <section class="game-intro">
+    <div class="game-intro-mark">8</div>
+    <div class="game-intro-copy"><div class="eyebrow">JOC DE VERIFICARE</div><h2>Ești pregătit pentru provocare?</h2><p>Răspunde la 8 întrebări scurte despre siguranța online și inteligența artificială. După fiecare răspuns vei afla dacă ai ales corect și de ce.</p></div>
+    <div class="game-intro-action"><div class="mastery-mini"><strong>0 / 8</strong><span>întrebări stăpânite</span></div><button class="btn btn-primary" type="button" id="startQuizBtn">Începe jocul →</button></div>
+   </section>
+  </div>
  </section>
- <div class="quiz-progress"><span id="quizProgress"></span></div>
- <div class="quiz-topic"><h2>Cybersecurity</h2><span id="cyberQuizCount">0 / 3</span></div>
- <section class="quiz-grid" id="cyberQuiz"></section>
- <div class="quiz-topic"><h2>Inteligență artificială (AI)</h2><span id="aiQuizCount">0 / 3</span></div>
- <section class="quiz-grid" id="aiQuiz"></section>
- <aside class="cyber-footer-note"><strong>Regulă importantă:</strong> dacă ceva de pe internet te sperie, te deranjează sau pare suspect, nu răspunde și cere ajutorul unui adult sau al unei persoane de încredere.</aside>
+
+ <aside class="cyber-safety-note"><strong>Ține minte:</strong> dacă un mesaj, un link sau o situație de pe internet pare suspectă ori te face să te simți inconfortabil, nu continua. Cere ajutorul unui adult sau al unei persoane de încredere.</aside>
 </main>
 <footer class="site-footer">CodeLab · Informatică · Învață în siguranță și folosește tehnologia cu grijă.</footer>
 <script src="assets/app.js" defer></script>

@@ -38,18 +38,22 @@ const challenges = [
 ];
 const $ = id => document.getElementById(id);
 let state = {
- current:0, placed:[], done:[], quizDone:[], xp:0, streak:0, page:"dashboard",
- lastBonus:0, lastAward:0, lastCompleted:-1
+ current:0, placed:[], done:[], quizDone:[],
+ quizIndex:0, quizRunCorrect:0, quizEarnedThisRun:0, quizStarted:false,
+ quizSelected:null, quizCurrentCorrect:false, quizCurrentAwarded:false,
+ xp:0, streak:0, page:"dashboard", lastBonus:0, lastAward:0, lastCompleted:-1
 };
 let dragSourceIndex = null;
 const pageName = document.body.dataset.page || "dashboard";
 const quizQuestions = [
- {id:"cyber-password",topic:"cyber",question:"Cum arată o parolă sigură?",options:["Este lungă, greu de ghicit și nu o folosesc la toate conturile.","Este numele meu și anul nașterii.","Este 123456."],correct:0,explain:"O parolă lungă și diferită pentru fiecare cont este mai greu de ghicit."},
- {id:"cyber-link",topic:"cyber",question:"Primești un mesaj necunoscut cu un link ciudat. Ce faci?",options:["Apăs imediat pe link.","Nu deschid linkul și cer ajutor unei persoane de încredere.","Trimit parola ca să verific mesajul."],correct:1,explain:"Nu deschide linkuri suspecte. Verifică mesajul cu un adult sau cu o persoană de încredere."},
- {id:"cyber-private",topic:"cyber",question:"Ce informații trebuie păstrate private?",options:["Parola, adresa și numărul meu de telefon.","Culoarea mea preferată.","Numele unui desen animat care îmi place."],correct:0,explain:"Parola și datele personale nu trebuie publicate sau trimise necunoscuților."},
- {id:"ai-meaning",topic:"ai",question:"Ce este inteligența artificială (AI)?",options:["Un om care locuiește în calculator.","O tehnologie care poate analiza informații și ajuta la anumite sarcini.","Un tip de baterie."],correct:1,explain:"AI este o tehnologie care poate găsi tipare în informații și poate ajuta la sarcini, cum ar fi răspunsuri sau traduceri."},
- {id:"ai-mistakes",topic:"ai",question:"Poate AI să ofere un răspuns greșit?",options:["Nu, AI are întotdeauna dreptate.","Da. Este bine să verific informațiile importante.","Nu, pentru că AI știe tot."],correct:1,explain:"AI poate face greșeli. Verifică informațiile importante în surse de încredere."},
- {id:"ai-privacy",topic:"ai",question:"Ce faci când o aplicație AI îți cere date personale?",options:["Introduc parola și adresa mea.","Trimit toate datele fără să citesc.","Nu ofer date personale și cer sfatul unui adult dacă nu sunt sigur."],correct:2,explain:"Nu introduce parole, adrese sau alte date private într-un instrument AI."}
+ {id:"cyber-password",topic:"cyber",question:"Care dintre aceste parole este cea mai sigură?",options:["Mara2012","12345678","O parolă lungă, greu de ghicit și diferită pentru fiecare cont."],correct:2,explain:"O parolă lungă și diferită pentru fiecare cont este mai greu de ghicit. Nu o împărtăși cu alte persoane."},
+ {id:"cyber-link",topic:"cyber",question:"Primești un mesaj de la un necunoscut, cu un link pe care nu îl recunoști. Ce faci?",options:["Deschid linkul ca să văd unde duce.","Nu deschid linkul și verific mesajul cu o persoană de încredere.","Trimit mesajul mai departe tuturor prietenilor."],correct:1,explain:"Linkurile necunoscute pot duce la pagini false sau periculoase. Nu le deschide și cere ajutor dacă nu ești sigur."},
+ {id:"cyber-private",topic:"cyber",question:"Care dintre aceste informații trebuie păstrate private?",options:["Parola și adresa de acasă.","Culoarea mea preferată.","Numele unui film care îmi place."],correct:0,explain:"Parola, adresa, numărul de telefon și alte date personale nu trebuie publicate sau trimise necunoscuților."},
+ {id:"cyber-message",topic:"cyber",question:"Primești un mesaj care spune că ți-ai câștigat un premiu, dar îți cere parola. Ce faci?",options:["Trimit parola, ca să primesc premiul.","Dau click pe toate linkurile din mesaj.","Nu trimit parola. Un serviciu serios nu ar trebui să ți-o ceară prin mesaj."],correct:2,explain:"Nu trimite niciodată parola prin mesaje. Oprește conversația și verifică situația cu un adult sau cu serviciul oficial."},
+ {id:"ai-meaning",topic:"ai",question:"Ce înseamnă inteligență artificială (AI)?",options:["Un robot care este întotdeauna omenește inteligent.","O tehnologie care poate analiza informații și ajuta la anumite sarcini.","Un program care funcționează numai fără internet."],correct:1,explain:"AI este o tehnologie care poate găsi tipare în informații și poate ajuta la sarcini precum traducerea sau generarea de idei."},
+ {id:"ai-mistakes",topic:"ai",question:"Poate un instrument AI să ofere informații greșite?",options:["Nu, AI are întotdeauna dreptate.","Da. Este bine să verific informațiile importante.","Nu, pentru că AI știe absolut tot."],correct:1,explain:"AI poate face greșeli sau poate inventa detalii. Verifică informațiile importante în surse de încredere."},
+ {id:"ai-privacy",topic:"ai",question:"O aplicație AI îți cere parola sau adresa de acasă. Ce faci?",options:["Introduc toate datele cerute.","Trimit parola, dar nu și adresa.","Nu ofer date personale și cer sfatul unei persoane de încredere dacă nu sunt sigur."],correct:2,explain:"Nu introduce parole, adrese sau alte date private într-un instrument AI. Folosește aplicațiile cu grijă."},
+ {id:"ai-homework",topic:"ai",question:"Cum este cel mai bine să folosești AI pentru o temă?",options:["Copiez răspunsul fără să îl citesc.","Îl folosesc pentru explicații și idei, apoi verific și scriu cu propriile cuvinte.","Cred automat tot ce spune."],correct:1,explain:"AI poate fi un ajutor pentru învățare. Este important să înțelegi răspunsul, să îl verifici și să lucrezi cu propriile cuvinte."}
 ];
 
 function normalizeState(data){
@@ -59,8 +63,18 @@ function normalizeState(data){
  const current = firstIncomplete === -1 ? 14 : Math.min(savedCurrent, firstIncomplete);
  const placed = Array.isArray(data.placed) ? data.placed.filter(id=>blocks.some(b=>b.id===id)).slice(0,60) : [];
  const quizDone = Array.isArray(data.quizDone) ? [...new Set(data.quizDone.filter(id=>quizQuestions.some(q=>q.id===id)))] : [];
+ // Versiunile anterioare aveau întrebări separate, nu un joc pe rând.
+ // La prima deschidere a jocului nou, începe de la întrebarea 1; punctele vechi rămân păstrate.
+ const quizIndex = Number.isInteger(data.quizIndex) ? Math.max(0,Math.min(quizQuestions.length,data.quizIndex)) : 0;
  return {
   current, placed, done, quizDone,
+  quizIndex,
+  quizRunCorrect:Number.isFinite(data.quizRunCorrect)?Math.max(0,Math.min(quizQuestions.length,data.quizRunCorrect)):0,
+  quizEarnedThisRun:Number.isFinite(data.quizEarnedThisRun)?Math.max(0,data.quizEarnedThisRun):0,
+  quizStarted:Boolean(data.quizStarted),
+  quizSelected:Number.isInteger(data.quizSelected)?data.quizSelected:null,
+  quizCurrentCorrect:Boolean(data.quizCurrentCorrect),
+  quizCurrentAwarded:Boolean(data.quizCurrentAwarded),
   xp:Number.isFinite(data.xp)?Math.max(0,data.xp):done.length*10,
   streak:Number.isFinite(data.streak)?Math.max(0,data.streak):done.length,
   page:["dashboard","editor","guide"].includes(data.page)?data.page:"dashboard",
@@ -333,42 +347,99 @@ function initEditor(){
  if(state.done.includes(state.current))renderCompletion();
 }
 function initGuide(){updateHeader();renderGuide();}
-function renderQuiz(){
- const hostCyber=$("cyberQuiz"),hostAi=$("aiQuiz");
- const renderTopic=(host,topic)=>{
-  if(!host)return;
-  const questions=quizQuestions.filter(q=>q.topic===topic);
-  host.innerHTML=questions.map((q,index)=>{
-   const done=state.quizDone.includes(q.id);
-   return '<article class="quiz-card" id="quiz-'+q.id+'">'+
-    '<div class="quiz-question-meta"><span>ÎNTREBAREA '+(index+1)+'</span><span class="quiz-status '+(done?'complete':'')+'">'+(done?'REZOLVATĂ':'5 XP')+'</span></div>'+
-    '<h3>'+q.question+'</h3><div class="quiz-options">'+q.options.map((option,i)=>
-     '<button type="button" class="quiz-option" data-q="'+q.id+'" data-answer="'+i+'" '+(done?'disabled':'')+'><span class="option-letter">'+String.fromCharCode(65+i)+'</span><span>'+option+'</span></button>'
-    ).join('')+'</div><p class="quiz-feedback '+(done?'correct':'')+'" id="feedback-'+q.id+'">'+(done?'Corect! Ai câștigat 5 XP. '+q.explain:'Alege un răspuns pentru a verifica.')+'</p></article>';
-  }).join('');
-  host.querySelectorAll('[data-q]').forEach(button=>button.addEventListener('click',()=>answerQuiz(button.dataset.q,Number(button.dataset.answer))));
- };
- renderTopic(hostCyber,'cyber');renderTopic(hostAi,'ai');
- const cyberDone=quizQuestions.filter(q=>q.topic==='cyber'&&state.quizDone.includes(q.id)).length;
- const aiDone=quizQuestions.filter(q=>q.topic==='ai'&&state.quizDone.includes(q.id)).length;
- if($("cyberQuizCount"))$("cyberQuizCount").textContent=cyberDone+" / 3";
- if($("aiQuizCount"))$("aiQuizCount").textContent=aiDone+" / 3";
- if($("quizTotal"))$("quizTotal").textContent=state.quizDone.length+" / 6 întrebări corecte";
- if($("quizProgress"))$("quizProgress").style.width=(state.quizDone.length/6*100)+"%";
-}
-function answerQuiz(id,answer){
- const question=quizQuestions.find(q=>q.id===id);if(!question||state.quizDone.includes(id))return;
- const card=$("quiz-"+id),feedback=$("feedback-"+id);
- if(answer!==question.correct){
-  if(feedback){feedback.textContent="Nu chiar. Mai încearcă! Citește din nou explicația de mai sus.";feedback.className="quiz-feedback incorrect";}
+function renderQuizGame(){
+ const host=$("quizGame");
+ if(!host)return;
+ const total=quizQuestions.length;
+ const mastered=state.quizDone.length;
+ if($("quizMastery"))$("quizMastery").textContent=mastered+" / "+total;
+ if(!state.quizStarted){
+  host.innerHTML='<section class="game-intro">'+
+   '<div class="game-intro-mark">8</div><div class="game-intro-copy">'+
+   '<div class="eyebrow">JOC DE VERIFICARE</div><h2>Ești pregătit pentru provocare?</h2>'+
+   '<p>Răspunde la 8 întrebări scurte despre siguranța online și inteligența artificială. Primești feedback după fiecare răspuns și 5 XP pentru fiecare întrebare rezolvată corect pentru prima dată.</p>'+
+   '<div class="game-facts"><span>8 întrebări</span><span>2 teme</span><span>5 XP / răspuns nou corect</span></div></div>'+
+   '<div class="game-intro-action"><div class="mastery-mini"><strong>'+mastered+' / '+total+'</strong><span>întrebări stăpânite</span></div><button class="btn btn-primary" id="startQuizBtn">'+(mastered?'Joacă din nou':'Începe jocul')+' →</button></div></section>';
+  $("startQuizBtn").addEventListener("click",startQuiz);
   return;
  }
- const previousBadge=badgeForXp(state.xp).name;
- state.quizDone.push(id);state.xp+=5;saveState();updateHeader();renderQuiz();
- const nextBadge=badgeForXp(state.xp).name;
- toast("Răspuns corect! +5 XP"+(nextBadge!==previousBadge?" Ai deblocat insigna "+nextBadge+"!":""));
+ if(state.quizIndex>=total){
+  const score=state.quizRunCorrect;
+  const perfect=score===total;
+  host.innerHTML='<section class="game-result">'+
+   '<div class="result-icon">'+(perfect?'★':'✓')+'</div><div class="eyebrow">JOC ÎNCHEIAT</div>'+
+   '<h2>'+(perfect?'Excelent! Ai răspuns corect la toate întrebările.':'Ai terminat provocarea!')+'</h2>'+
+   '<p class="result-subtitle">Ai repetat noțiuni importante despre siguranța online și AI.</p>'+
+   '<div class="result-score"><strong>'+score+'<span> / '+total+'</span></strong><small>răspunsuri corecte în această rundă</small></div>'+
+   '<div class="result-stats"><div><strong>'+state.quizEarnedThisRun+'</strong><span>XP câștigate acum</span></div><div><strong>'+mastered+' / '+total+'</strong><span>întrebări stăpânite</span></div></div>'+
+   '<div class="result-actions"><button class="btn btn-primary" id="replayQuizBtn">Joacă din nou</button><a class="btn btn-secondary" href="index.html">Înapoi la parcurs</a></div>'+
+   '<p class="result-footnote">La repetarea jocului poți exersa din nou, dar XP se acordă o singură dată pentru fiecare întrebare.</p></section>';
+  $("replayQuizBtn").addEventListener("click",replayQuiz);
+  return;
+ }
+ const q=quizQuestions[state.quizIndex];
+ const alreadyMastered=state.quizDone.includes(q.id);
+ const answered=state.quizCurrentCorrect;
+ const letters=["A","B","C"];
+ const optionMarkup=q.options.map((option,i)=>{
+  let cls="game-option";
+  if(answered&&i===q.correct)cls+=" is-correct";
+  else if(answered)cls+=" is-muted";
+  else if(state.quizSelected===i)cls+=" is-wrong";
+  return '<button type="button" class="'+cls+'" data-quiz-answer="'+i+'" '+(answered?'disabled':'')+'>'+
+   '<span class="game-option-letter">'+letters[i]+'</span><span class="game-option-text">'+option+'</span>'+
+   (answered&&i===q.correct?'<span class="game-option-mark">✓</span>':'')+'</button>';
+ }).join('');
+ const topic=q.topic==="cyber"?"CYBERSECURITY":"INTELIGENȚĂ ARTIFICIALĂ";
+ const feedback=answered?'<div class="answer-feedback correct"><strong>Răspuns corect!</strong><p>'+q.explain+'</p>'+(state.quizCurrentAwarded?'<small>Ai primit 5 XP pentru acest răspuns.</small>':'<small>Ai rezolvat deja această întrebare. XP nu se acordă din nou.</small>')+'</div>':
+  (state.quizSelected!==null?'<div class="answer-feedback wrong"><strong>Nu chiar. Mai încearcă.</strong><p>Citește variantele încă o dată și alege răspunsul care ți se pare cel mai potrivit.</p></div>':'<div class="answer-placeholder">Selectează un răspuns pentru a continua.</div>');
+ host.innerHTML='<section class="game-play">'+
+  '<div class="game-progress-head"><div><span class="eyebrow">'+topic+'</span><h2>Întrebarea '+(state.quizIndex+1)+'</h2></div><div class="game-score"><strong>'+state.quizRunCorrect+'</strong><span> / '+total+' corecte</span></div></div>'+
+  '<div class="game-progress-track"><span style="width:'+((state.quizIndex+(answered?1:0))/total*100)+'%"></span></div>'+
+  '<div class="game-question-panel"><div class="question-number">ÎNTREBAREA '+String(state.quizIndex+1).padStart(2,"0")+' DIN '+total+'</div><h3>'+q.question+'</h3>'+
+  '<div class="game-options">'+optionMarkup+'</div>'+feedback+
+  '<div class="game-controls"><span class="game-mastered">'+(alreadyMastered?'Întrebare rezolvată anterior':'Valoare: 5 XP')+'</span><button class="btn btn-primary" id="nextQuizBtn" '+(!answered?'disabled':'')+'>'+(state.quizIndex===total-1?'Vezi rezultatul':'Următoarea întrebare')+' →</button></div></div>'+
+  '<div class="game-bottom-note">Sfat: citește explicația după fiecare răspuns. Scopul jocului este să înțelegi, nu doar să ghicești.</div></section>';
+ host.querySelectorAll("[data-quiz-answer]").forEach(button=>button.addEventListener("click",()=>answerQuiz(Number(button.dataset.quizAnswer))));
+ const nextButton=$("nextQuizBtn");
+ if(nextButton)nextButton.addEventListener("click",nextQuizQuestion);
 }
-function initCyberAi(){updateHeader();renderQuiz();}
+function startQuiz(){
+ state.quizStarted=true;
+ if(state.quizIndex>=quizQuestions.length)state.quizIndex=0;
+ state.quizRunCorrect=0;state.quizEarnedThisRun=0;state.quizSelected=null;state.quizCurrentCorrect=false;state.quizCurrentAwarded=false;
+ saveState();renderQuizGame();
+}
+function replayQuiz(){
+ state.quizIndex=0;state.quizRunCorrect=0;state.quizEarnedThisRun=0;state.quizSelected=null;state.quizCurrentCorrect=false;state.quizCurrentAwarded=false;state.quizStarted=true;
+ saveState();renderQuizGame();
+}
+function answerQuiz(answer){
+ if(state.quizCurrentCorrect)return;
+ const q=quizQuestions[state.quizIndex];
+ if(!q||!Number.isInteger(answer)||answer<0||answer>=q.options.length)return;
+ state.quizSelected=answer;
+ if(answer!==q.correct){
+  saveState();renderQuizGame();return;
+ }
+ state.quizCurrentCorrect=true;
+ state.quizRunCorrect+=1;
+ state.quizCurrentAwarded=!state.quizDone.includes(q.id);
+ if(state.quizCurrentAwarded){
+  const previousBadge=badgeForXp(state.xp).name;
+  state.quizDone.push(q.id);state.xp+=5;state.quizEarnedThisRun+=5;
+  saveState();updateHeader();
+  const nextBadge=badgeForXp(state.xp).name;
+  if(nextBadge!==previousBadge)toast("Insignă nouă deblocată: "+nextBadge+"!");
+ }else saveState();
+ renderQuizGame();
+}
+function nextQuizQuestion(){
+ if(!state.quizCurrentCorrect)return;
+ state.quizIndex+=1;state.quizSelected=null;state.quizCurrentCorrect=false;state.quizCurrentAwarded=false;
+ saveState();renderQuizGame();
+}
+function initCyberAi(){updateHeader();renderQuizGame();}
 loadState();setActiveNav();
 if(pageName==="dashboard")initDashboard();
 if(pageName==="editor")initEditor();

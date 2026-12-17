@@ -230,3 +230,173 @@ h3{font-size:15px;margin:0 0 8px}
 @media(max-width:980px){.quiz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav a{padding-left:8px;padding-right:8px;font-size:12px}}
 @media(max-width:760px){.topic-grid{grid-template-columns:1fr}.quiz-grid{grid-template-columns:1fr}.quiz-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:680px){.nav{overflow-x:auto;justify-content:flex-start}.nav a{padding:0 9px;font-size:11px}}
+
+/* Cybersecurity & AI — refreshed lesson and question game */
+.cyber-page{max-width:1120px}
+.cyber-hero{margin-bottom:17px}
+.cyber-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.cyber-theory-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:21px 22px;box-shadow:var(--shadow)}
+.theory-topline{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.theory-icon{width:34px;height:34px;border-radius:5px;display:grid;place-items:center;background:#edf3ff;color:#356bd2;font-size:11px;font-weight:900}
+.theory-icon.ai-icon{background:#f2edfc;color:#7956bd}
+.cyber-theory-card .topic-label{margin:0;padding:0;background:transparent;color:#356bd2;font-size:10px;font-weight:900;letter-spacing:1px}
+.cyber-theory-card .topic-label.ai-label{color:#7956bd}
+.cyber-theory-card h2{font-size:19px;margin:0 0 7px}
+.cyber-theory-card>p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 16px}
+.cyber-theory-card h3{font-size:12px;text-transform:uppercase;letter-spacing:.65px;color:#52637c;margin:0 0 9px}
+.clean-rules{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.clean-rules li{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;background:#f7f9fc;border:1px solid #edf0f5;border-radius:4px;color:#526178;font-size:11px;line-height:1.5}
+.clean-rules li strong{color:#26364e}
+.rule-number{flex:0 0 20px;width:20px;height:20px;display:grid;place-items:center;background:#e6efff;color:#356bd2;border-radius:3px;font-size:10px;font-weight:900}
+.rule-number.ai-number{background:#f0eafd;color:#7956bd}
+.quiz-section{margin-top:27px}
+.quiz-section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:13px}
+.quiz-section-heading h2{font-size:23px;margin:4px 0}
+.quiz-section-heading p{margin:0;color:var(--muted);font-size:13px}
+.quiz-record{padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:4px;text-align:right;white-space:nowrap}
+.quiz-record strong{display:block;color:var(--blue);font-size:20px;line-height:1.2}
+.quiz-record span{color:var(--muted);font-size:10px;font-weight:750}
+.game-intro,.game-play,.game-result{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow)}
+.game-intro{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:18px;padding:24px}
+.game-intro-mark{width:64px;height:64px;display:grid;place-items:center;background:#edf3ff;border:1px solid #dce8fc;border-radius:7px;color:var(--blue);font-size:30px;font-weight:900}
+.game-intro-copy h2{font-size:20px;margin:4px 0 6px}
+.game-intro-copy p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;max-width:590px}
+.game-facts{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.game-facts span{background:#f3f6fa;color:#637189;border:1px solid #e8edf3;padding:5px 8px;border-radius:3px;font-size:9px;font-weight:800}
+.game-intro-action{display:grid;gap:10px;justify-items:stretch;min-width:145px}
+.mastery-mini{text-align:center;background:#f7f9fc;border:1px solid #e8edf3;padding:8px;border-radius:4px}
+.mastery-mini strong{display:block;color:var(--blue);font-size:18px}.mastery-mini span{display:block;color:var(--muted);font-size:9px;font-weight:750}
+.game-play{padding:23px 25px}
+.game-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.game-progress-head h2{font-size:20px;margin-top:3px}
+.game-score{background:#f3f6fa;border:1px solid #e6ebf2;padding:7px 10px;border-radius:4px;white-space:nowrap}
+.game-score strong{font-size:18px;color:var(--blue)}.game-score span{font-size:11px;color:var(--muted);font-weight:750}
+.game-progress-track{height:7px;background:#e9eef5;border-radius:10px;overflow:hidden;margin:13px 0 18px}
+.game-progress-track span{height:100%;display:block;background:var(--blue);border-radius:10px;transition:width .3s ease}
+.game-question-panel{max-width:800px;margin:0 auto}
+.question-number{font-size:10px;color:#8794a8;font-weight:900;letter-spacing:1px}
+.game-question-panel h3{font-size:20px;line-height:1.45;margin:8px 0 17px;color:#223550}
+.game-options{display:grid;gap:9px}
+.game-option{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;background:#f8fafc;border:1px solid #e1e8f0;border-radius:4px;text-align:left;color:#40516a;font-size:12px;line-height:1.5;transition:border-color .15s,background .15s,transform .15s}
+.game-option:hover:not(:disabled){background:#f0f5ff;border-color:#9bb6e8;transform:translateY(-1px)}
+.game-option:disabled{cursor:default}
+.game-option-letter{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;background:#e8edf4;color:#51627a;border-radius:4px;font-size:11px;font-weight:900}
+.game-option-text{flex:1}
+.game-option-mark{font-size:17px;color:var(--green);font-weight:900}
+.game-option.is-correct{background:#edf8f3;border-color:#9ed8be;color:#176e52}
+.game-option.is-correct .game-option-letter{background:#d7f0e4;color:#176e52}
+.game-option.is-muted{opacity:.55;background:#f7f8fa}
+.answer-feedback{margin-top:14px;padding:12px 14px;border-radius:4px;border:1px solid;font-size:12px;line-height:1.55;animation:pageIn .18s ease both}
+.answer-feedback strong{display:block;font-size:13px;margin-bottom:3px}
+.answer-feedback p{margin:0}.answer-feedback small{display:block;margin-top:5px;font-size:10px;opacity:.82}
+.answer-feedback.correct{background:#edf8f3;border-color:#c8e8d8;color:#176e52}
+.answer-feedback.wrong{background:#fff5f2;border-color:#f1d4ca;color:#a34e3d}
+.answer-placeholder{margin-top:14px;color:#8995a8;font-size:11px}
+.game-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid #edf0f4}
+.game-mastered{font-size:10px;color:var(--muted);font-weight:750}
+.game-bottom-note{margin-top:13px;color:#8491a4;font-size:10px;text-align:center}
+.game-result{text-align:center;padding:30px 22px}
+.result-icon{width:55px;height:55px;display:grid;place-items:center;margin:0 auto 13px;border-radius:50%;background:#eaf7f1;color:var(--green);font-size:27px;font-weight:900}
+.game-result h2{font-size:22px;margin:6px 0}
+.result-subtitle{font-size:12px;color:var(--muted);margin:0}
+.result-score{margin:18px auto 15px;display:grid;gap:0;justify-items:center}
+.result-score strong{font-size:48px;line-height:1.15;color:var(--blue)}
+.result-score strong span{font-size:22px;color:#8a97aa}
+.result-score small{font-size:10px;color:var(--muted);font-weight:750}
+.result-stats{display:flex;justify-content:center;gap:10px;margin:0 auto 18px}
+.result-stats div{min-width:130px;padding:10px 15px;background:#f6f8fb;border:1px solid #e8edf3;border-radius:4px}
+.result-stats strong{display:block;font-size:18px;color:#263a58}.result-stats span{font-size:10px;color:var(--muted);font-weight:750}
+.result-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.result-footnote{font-size:10px;color:#8b97a8;margin:14px 0 0}
+.cyber-safety-note{margin-top:16px;background:#fff8e9;border:1px solid #f1dfb8;padding:13px 15px;border-radius:4px;color:#795b23;font-size:12px;line-height:1.6}
+@media(max-width:850px){.game-intro{grid-template-columns:60px minmax(0,1fr)}.game-intro-mark{width:54px;height:54px}.game-intro-action{grid-column:2;grid-template-columns:1fr 1fr;align-items:center}.game-intro-action .mastery-mini{height:100%;display:grid;align-content:center}}
+@media(max-width:680px){
+ .cyber-learning-grid{grid-template-columns:1fr}.cyber-theory-card{padding:17px}
+ .quiz-section-heading{align-items:flex-start;flex-direction:column}.quiz-record{text-align:left;display:flex;align-items:center;gap:8px}.quiz-record strong{font-size:16px}
+ .game-intro{grid-template-columns:48px minmax(0,1fr);padding:16px;gap:12px}.game-intro-mark{width:44px;height:44px;font-size:22px}.game-intro-copy h2{font-size:17px}.game-intro-action{grid-column:1/-1;grid-template-columns:1fr 1.3fr}
+ .game-play{padding:17px 14px}.game-question-panel h3{font-size:17px}.game-option{padding:10px;font-size:11px}
+ .game-controls{align-items:flex-start;flex-direction:column}.game-controls .btn{width:100%}
+ .result-stats{width:100%}.result-stats div{min-width:0;flex:1;padding:9px}
+}
+'''
+
+# Replace cyber HTML with the new game-based layout.
+cat > /mnt/data/CodeLab_site/cybersecurity-ai.html <<'EOF'
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172943">
+<meta name="description" content="Învață noțiuni simple despre siguranța online și inteligența artificială prin explicații și un joc cu întrebări.">
+<title>Cybersecurity &amp; AI | CodeLab</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="cyber-ai">
+<header class="topbar">
+ <div class="brand-wrap">
+  <a class="brand" href="index.html" aria-label="CodeLab – pagina principală Informatică">
+   <span class="brand-icon">&lt;/&gt;</span>
+   <span class="brand-copy"><span class="brand-name">CodeLab</span><span class="brand-section">INFORMATICĂ</span></span>
+  </a>
+  <span class="rank-badge" data-badge title="Insigna ta curentă"><span class="rank-dot"></span><span>Începător</span></span>
+ </div>
+ <nav class="nav" aria-label="Navigare principală">
+  <a href="index.html">Parcurs</a>
+  <a href="editor.html">Editor</a>
+  <a href="guide.html">Ghidul blocurilor</a>
+  <a href="cybersecurity-ai.html">Cybersecurity &amp; AI</a>
+ </nav>
+ <div class="header-metrics">
+  <span class="metric-pill streak-pill">Serie: <b data-streak>0</b></span>
+  <span class="metric-pill xp"><b data-xp>0</b> XP</span>
+ </div>
+</header>
+<main class="page cyber-page">
+ <section class="hero cyber-hero">
+  <div><div class="eyebrow">INFORMATICĂ · NOȚIUNI DIGITALE</div><h1>Cybersecurity &amp; AI</h1><p>Învață să te protejezi pe internet și să folosești inteligența artificială cu atenție. Citește explicațiile, apoi verifică ce ai învățat într-un joc cu întrebări.</p></div>
+  <div class="hero-mark" aria-hidden="true">SAFE / AI</div>
+ </section>
+ <section class="cyber-learning-grid" aria-label="Lecții introductive">
+  <article class="cyber-theory-card">
+   <div class="theory-topline"><span class="theory-icon cyber-icon">01</span><span class="topic-label">SIGURANȚĂ ONLINE</span></div>
+   <h2>Ce înseamnă cybersecurity?</h2>
+   <p>Cybersecurity înseamnă să ne protejăm conturile, dispozitivele și informațiile atunci când folosim internetul.</p>
+   <h3>Trei reguli simple</h3>
+   <ul class="clean-rules">
+    <li><span class="rule-number">1</span><span><strong>Protejează-ți parolele.</strong> Alege parole greu de ghicit și nu folosi aceeași parolă peste tot.</span></li>
+    <li><span class="rule-number">2</span><span><strong>Verifică linkurile.</strong> Nu deschide linkuri sau fișiere trimise de persoane necunoscute.</span></li>
+    <li><span class="rule-number">3</span><span><strong>Păstrează datele private.</strong> Nu publica parole, adresa de acasă sau numărul de telefon.</span></li>
+   </ul>
+  </article>
+  <article class="cyber-theory-card">
+   <div class="theory-topline"><span class="theory-icon ai-icon">02</span><span class="topic-label ai-label">INTELIGENȚĂ ARTIFICIALĂ</span></div>
+   <h2>Ce este AI?</h2>
+   <p>AI este prescurtarea de la „Artificial Intelligence”, adică inteligență artificială. Este o tehnologie care poate analiza informații și poate ajuta la anumite sarcini.</p>
+   <h3>Ce poate și ce nu poate face?</h3>
+   <ul class="clean-rules">
+    <li><span class="rule-number ai-number">1</span><span><strong>Te poate ajuta.</strong> Poate explica o idee, traduce un text sau propune idei.</span></li>
+    <li><span class="rule-number ai-number">2</span><span><strong>Poate greși.</strong> Nu toate răspunsurile sunt corecte. Verifică informațiile importante.</span></li>
+    <li><span class="rule-number ai-number">3</span><span><strong>Respectă-ți intimitatea.</strong> Nu introduce parole sau date personale în aplicații AI.</span></li>
+   </ul>
+  </article>
+ </section>
+ <section class="quiz-section" aria-labelledby="quizSectionTitle">
+  <div class="quiz-section-heading">
+   <div><div class="eyebrow">EXERSEAZĂ CE AI ÎNVĂȚAT</div><h2 id="quizSectionTitle">Misiunea digitală</h2><p>Răspunde la întrebări, primește explicații și adună XP.</p></div>
+   <div class="quiz-record"><strong id="quizMastery">0 / 8</strong><span>întrebări stăpânite</span></div>
+  </div>
+  <div id="quizGame" aria-live="polite"></div>
+ </section>
+ <aside class="cyber-safety-note"><strong>Ține minte:</strong> dacă un mesaj, un link sau o situație de pe internet pare suspectă ori te face să te simți inconfortabil, nu continua. Cere ajutorul unui adult sau al unei persoane de încredere.</aside>
+</main>
+<footer class="site-footer">CodeLab · Informatică · Învață în siguranță și folosește tehnologia cu grijă.</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
+
+.game-option.is-selected{border-color:#9bb6e8;background:#edf3ff;color:#263f68}
+.game-option.is-selected .game-option-letter{background:#dce8fc;color:#315fae}
+
+.game-option.is-wrong{border-color:#e4aaa0;background:#fff2ef;color:#984b40}
+.game-option.is-wrong .game-option-letter{background:#f8dfda;color:#984b40}
